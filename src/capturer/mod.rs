@@ -140,6 +140,21 @@ impl Capturer {
         }
     }
 
+    /// Try to get the next captured frame without blocking
+    pub fn try_get_next_frame(&self) -> Result<Option<Frame>, mpsc::TryRecvError> {
+        match self.rx.try_recv() {
+            Ok(res) => {
+                if let Some(frame) = self.engine.process_channel_item(res) {
+                    Ok(Some(frame))
+                } else {
+                    Ok(None)
+                }
+            },
+            Err(mpsc::TryRecvError::Empty) => Ok(None),
+            Err(mpsc::TryRecvError::Disconnected) => Err(mpsc::TryRecvError::Disconnected),
+        }
+    }
+
     /// Get the dimensions the frames will be captured in
     pub fn get_output_frame_size(&mut self) -> [u32; 2] {
         self.engine.get_output_frame_size()

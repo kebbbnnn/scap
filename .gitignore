@@ -1,4 +1,35 @@
+# Rust
 /target
+**/target/
+
+# macOS
 .DS_Store
-/test
+*.DS_Store
+
+# IDEs
 /.idea
+/.vscode
+
+# Testing
+/test
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# CocoaPods
+Pods/
+Podfile.lock
+
+# Xcode
+build/
+*.pbxuser
+!default.pbxuser
+xcuserdata
+DerivedData
+*.xcuserstate
+*.xcode.env.local
+
+# Cargo lock in sub-projects (keep root Cargo.lock)
+react-native-scap/rust/Cargo.lock
