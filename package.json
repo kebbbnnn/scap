@@ -47,6 +47,9 @@
         "bridge",
         "macos",
         "windows",
+        "src",
+        "Cargo.toml",
+        "Cargo.lock",
         "react-native-scap.podspec",
         "README.md"
     ]
