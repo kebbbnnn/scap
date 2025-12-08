@@ -2,11 +2,11 @@
     "name": "react-native-scap",
     "version": "0.1.0",
     "description": "React Native bindings for scap - a high-performance cross-platform screen capture library",
-    "main": "src/index.js",
-    "types": "src/index.d.ts",
+    "main": "js/index.js",
+    "types": "js/index.d.ts",
     "scripts": {
-        "build:rust:macos": "cd rust && cargo build --release",
-        "build:rust:windows": "cd rust && cargo build --release --target x86_64-pc-windows-msvc",
+        "build:rust:macos": "cd bridge && cargo build --release",
+        "build:rust:windows": "cd bridge && cargo build --release --target x86_64-pc-windows-msvc",
         "prepare": "npm run build:rust:macos || true"
     },
     "repository": {
@@ -40,11 +40,11 @@
     "codegenConfig": {
         "name": "RNScapSpec",
         "type": "modules",
-        "jsSrcsDir": "src"
+        "jsSrcsDir": "js"
     },
     "files": [
-        "src",
-        "rust",
+        "js",
+        "bridge",
         "macos",
         "windows",
         "react-native-scap.podspec",

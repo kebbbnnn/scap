@@ -17,8 +17,8 @@ Pod::Spec.new do |s|
   s.public_header_files = "macos/**/*.h"
   
   # Include the Rust static library
-  s.vendored_libraries = "rust/target/release/libscap_bridge.a"
-  s.preserve_paths = "rust/**/*"
+  s.vendored_libraries = "bridge/target/release/libscap_bridge.a"
+  s.preserve_paths = "bridge/**/*"
   
   # Link against required system frameworks
   s.frameworks = "ScreenCaptureKit", "CoreMedia", "CoreVideo"
@@ -26,7 +26,7 @@ Pod::Spec.new do |s|
   
   # Build settings
   s.pod_target_xcconfig = {
-    "HEADER_SEARCH_PATHS" => "$(PODS_TARGET_SRCROOT)/rust/include",
+    "HEADER_SEARCH_PATHS" => "$(PODS_TARGET_SRCROOT)/bridge/include",
     "OTHER_LDFLAGS" => "-lscap_bridge"
   }
 
@@ -34,6 +34,6 @@ Pod::Spec.new do |s|
   
   # Run Rust build before pod install
   s.prepare_command = <<-CMD
-    cd rust && cargo build --release
+    cd bridge && cargo build --release
   CMD
 end

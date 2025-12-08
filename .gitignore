@@ -32,4 +32,4 @@ DerivedData
 *.xcode.env.local
 
 # Cargo lock in sub-projects (keep root Cargo.lock)
-react-native-scap/rust/Cargo.lock
+bridge/Cargo.lock
